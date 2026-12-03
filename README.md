@@ -21,7 +21,8 @@ features. Online private games are marked "Coming soon" until they ship, and
 the store badges say "Coming soon" until launch: swap in Apple's and Google's
 official badges, with links, once the app is live. The header and footer are repeated in each page:
 change them all when you change one. A new game gets its own folder and a
-card on the studio home.
+card on the studio home. After changing `style.css`, raise the `?v=` number
+where each page links it, so phones do not keep the old styles.
 
 Keep `estimation/privacy.html` true to the app. The game is free to play
 with ads (Google AdMob) and an optional Estimation Pro purchase (owner,
