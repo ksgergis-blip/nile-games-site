@@ -1,117 +1,82 @@
-/* Nile Games: a walk through the game's rooms.
-   The home page visits the six painted rooms in the order the levels
-   climb (Teta's house to the Nile terrace). Each room's empty table circle
-   holds that section's words, on a round panel like a table top.
-   Colours: night teal, brass, cream, with the rooms supplying the rest.
-   Outfit is the app's own font. */
+/* Nile Games: simple and modern. White page, dark ink, one brass accent
+   from the app. Outfit is the app's own font. */
 @font-face { font-family: Outfit; src: url(assets/fonts/Outfit-Regular.ttf); font-weight: 400; font-display: swap; }
 @font-face { font-family: Outfit; src: url(assets/fonts/Outfit-SemiBold.ttf); font-weight: 600; font-display: swap; }
 @font-face { font-family: Outfit; src: url(assets/fonts/Outfit-Bold.ttf); font-weight: 700; font-display: swap; }
 
 :root {
-  --night: #08222A;
-  --night-2: #0E3138;
-  --table: rgba(10, 24, 28, 0.80);
-  --brass: #E0A63E;
-  --cream: #F4EADB;
-  --mist: #C3CFCB;
-  --line: rgba(244, 234, 219, 0.14);
+  --bg: #FFFFFF;
+  --ink: #10242B;
+  --muted: #5B6B70;
+  --line: #E6E9EA;
+  --soft: #F5F6F6;
+  --brass: #B07A12;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--night); color: var(--cream);
-  font: 400 18px/1.6 Outfit, system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 17px/1.6 Outfit, system-ui, -apple-system, "Segoe UI", sans-serif; }
 img, svg { display: block; }
-a { color: var(--brass); text-underline-offset: 3px; }
+a { color: var(--ink); text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
-h1, h2 { line-height: 1.08; text-wrap: balance; margin: 0; font-weight: 700; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-/* Header: the studio's wordmark */
-.top { position: absolute; inset: 0 0 auto; z-index: 3;
-  background: linear-gradient(to bottom, rgba(8,34,42,.75), rgba(8,34,42,0)); }
-.page .top { position: static; background: none; border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
-.brand { display: flex; align-items: center; gap: 12px; color: var(--cream); text-decoration: none; }
-.brand img { width: 38px; height: 38px; }
-.wordmark { display: flex; flex-direction: column; line-height: 1; }
-.wordmark b { font-weight: 700; font-size: 19px; letter-spacing: 0.32em; }
-.wordmark span { font-weight: 600; font-size: 9.5px; letter-spacing: 0.62em; color: var(--brass); margin-top: 5px; }
-nav { display: flex; gap: 26px; }
-nav a { color: var(--cream); opacity: .8; text-decoration: none; font-size: 16px; }
-nav a:hover, nav a[aria-current] { opacity: 1; }
+/* Header */
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 17px; }
+.brand img { width: 30px; height: 30px; }
+nav { display: flex; gap: 24px; }
+nav a { text-decoration: none; color: var(--muted); font-size: 15px; }
+nav a:hover, nav a[aria-current] { color: var(--ink); }
 
-/* A room: the painting fills the band; the words sit on its table */
-.room { position: relative; min-height: min(100svh, 920px); display: grid; place-items: center;
-  padding: 120px 24px 96px; background: var(--night) var(--art) center / cover no-repeat; isolation: isolate; }
-.room::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(closest-side, rgba(8,34,42,.10), rgba(8,34,42,.35)); }
-.table { width: min(640px, 100%); aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center;
-  text-align: center; padding: 72px 76px; background: var(--table);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  box-shadow: 0 0 0 2px rgba(224,166,62,.75), 0 0 0 9px rgba(10,24,28,.55), 0 0 0 11px rgba(224,166,62,.35),
-    0 40px 80px -20px rgba(0,0,0,.6); }
-.table h1 { font-size: clamp(44px, 6.4vw, 68px); }
-.table h2 { font-size: clamp(32px, 4.4vw, 46px); }
-.table p { margin: 14px auto 0; max-width: 34ch; color: var(--mist); }
-.table .lede { color: var(--cream); font-size: 20px; }
-.icon { width: 104px; height: 104px; border-radius: 23px; margin: 0 auto 22px;
-  box-shadow: 0 10px 24px -6px rgba(0,0,0,.6), 0 0 0 1px rgba(224,166,62,.4); }
-.soon { display: inline-block; margin: 0 auto 14px; padding: 4px 14px; border-radius: 999px;
-  background: var(--brass); color: #2A1A08; font-size: 14px; font-weight: 600; }
+/* Hero */
+.hero { text-align: center; padding: 72px 0 88px; }
+.icon { width: 136px; height: 136px; border-radius: 30px; margin: 0 auto 28px;
+  box-shadow: 0 18px 40px -16px rgba(16,36,43,.45); }
+.hero h1 { font-size: clamp(44px, 7vw, 64px); font-weight: 700; letter-spacing: -0.02em; }
+.hero p { margin: 14px auto 0; max-width: 32ch; font-size: 20px; color: var(--muted); }
 
-/* The first room shows Teta's own corner (tray, sofa, prayer beads), not just the empty floor */
-.room.first { background-position: center 80%; }
-
-/* Where you are: the room and its level, in the band's corner */
-.place { position: absolute; left: 28px; bottom: 22px; margin: 0; padding: 6px 14px; border-radius: 999px;
-  background: rgba(10,24,28,.72); color: var(--cream); font-size: 14px; }
-.place b { color: var(--brass); font-weight: 600; }
-
-/* Store badges, both "coming soon" until launch */
-.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
-.store { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 13px; border-radius: 12px;
-  background: #000; color: #fff; border: 1px solid rgba(255,255,255,.35); text-align: left; }
+/* Store badges: "coming soon" until launch */
+.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.store { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 14px; border-radius: 12px;
+  background: #000; color: #fff; text-align: left; }
 .store svg { width: 24px; height: 24px; fill: #fff; flex: none; }
 .store span { display: flex; flex-direction: column; line-height: 1.15; }
-.store small { font-size: 11px; opacity: .85; }
+.store small { font-size: 11px; opacity: .8; }
 .store b { font-size: 17px; font-weight: 600; }
 
-/* The levels, in the grand hall */
-.levels { list-style: none; margin: 18px auto 0; padding: 0; text-align: left; display: grid; gap: 7px; font-size: 16px; }
-.levels li { display: flex; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-.levels b { font-weight: 600; }
-.levels span { color: var(--mist); }
+/* Features */
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px;
+  border-top: 1px solid var(--line); padding: 56px 0 88px; }
+.features h2 { font-size: 18px; font-weight: 600; }
+.features p { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; vertical-align: 2px;
+  background: var(--soft); color: var(--brass); font-size: 12px; font-weight: 600; }
 
 /* Text pages */
-main.doc { padding: 64px 0 96px; }
-.doc .wrap { max-width: 760px; }
-.doc h1 { font-size: clamp(36px, 5vw, 48px); }
-.doc .sub { color: var(--mist); margin: 10px 0 40px; }
-.doc h2 { font-size: 22px; font-weight: 600; margin: 40px 0 8px; }
-.doc p, .doc li { color: #DCD3C3; max-width: 66ch; }
-.mail { margin: 28px 0; padding: 24px 28px; border-radius: 16px; background: var(--night-2); border: 1px solid rgba(224,166,62,.45); }
-.mail span { display: block; color: var(--mist); font-size: 16px; }
-.mail a { font-size: 24px; font-weight: 600; color: var(--cream); overflow-wrap: anywhere; }
-details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+main.doc { padding: 48px 0 88px; }
+.doc .wrap { max-width: 720px; }
+.doc h1 { font-size: clamp(34px, 5vw, 44px); font-weight: 700; letter-spacing: -0.01em; }
+.doc .sub { color: var(--muted); margin: 8px 0 36px; }
+.doc h2 { font-size: 20px; font-weight: 600; margin: 36px 0 6px; }
+.doc p, .doc li { max-width: 66ch; }
+.doc a { color: var(--brass); }
+.mail { margin: 24px 0; padding: 20px 24px; border-radius: 14px; background: var(--soft); }
+.mail span { display: block; color: var(--muted); font-size: 15px; }
+.mail a { font-size: 22px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 summary { cursor: pointer; font-weight: 600; }
-details p { margin: 10px 0 0; }
+details p { margin: 8px 0 0; color: var(--muted); }
 
-footer { border-top: 1px solid var(--line); color: var(--mist); font-size: 15px; background: var(--night); }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-top: 30px; padding-bottom: 30px; }
-footer nav { gap: 22px; }
-footer nav a { font-size: 15px; color: var(--mist); opacity: 1; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 24px; padding-bottom: 24px; }
+footer nav { gap: 20px; }
+footer nav a { font-size: 14px; }
 
-/* Phones: the table becomes a rounded panel under a strip of the room */
-@media (max-width: 640px) {
-  body { font-size: 17px; }
-  .wrap { padding: 0 20px; }
-  .wordmark span { display: none; }
-  nav { gap: 18px; }
-  .room { min-height: 0; padding: 220px 16px 72px; background-position: center 30%; }
-  .table { aspect-ratio: auto; border-radius: 28px; padding: 40px 24px; }
-  .room.first { padding-top: 130px; }
-  .place { left: 16px; bottom: 20px; }
-  .levels { font-size: 15px; }
+@media (max-width: 860px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  nav { gap: 16px; }
+  .hero { padding: 48px 0 64px; }
+  .features { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 40px 0 64px; }
 }
-@media (prefers-reduced-transparency: reduce) { .table { background: rgba(10,24,28,.95); } }
