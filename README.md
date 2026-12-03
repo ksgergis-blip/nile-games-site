@@ -9,7 +9,7 @@ pages the App Store requires: a privacy policy and a support page.
 | `support.html` | Support URL for App Store Connect. |
 | `privacy.html` | Privacy Policy URL for App Store Connect. |
 | `style.css` | All styles. Colours and the Outfit font come from `packages/card_assets`. |
-| `assets/logo-mark.svg` | The studio mark, redrawn from the app's `SunOnRiver` (`studio_drawn.dart`). Also `favicon.svg`. |
+| `assets/logo-mark.svg` | The studio mark (owner's pick, 2026-12-03): the sun over three Nile waves, redrawn by hand from a Higgsfield concept. Also `favicon.svg`. The app intro still draws the older `SunOnRiver` (`studio_drawn.dart`). |
 | `assets/estimation-icon.jpg`, `assets/apple-touch-icon.png` | The Estimation app icon, scaled down from `games/estimation/branding/icon/app-icon-1024.png` in card-games. |
 
 Plain HTML, no build step. Simple and modern on purpose (owner, 2026-12-03):

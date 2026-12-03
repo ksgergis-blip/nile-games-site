@@ -1,30 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nile Games">
-  <!-- The studio's mark, as the app draws it (studio_drawn.dart): the sun
-       rising behind the water line, with three bands of water below. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 13.3 44 44" role="img" aria-label="Nile Games">
+  <!-- Nile Games mark (owner's pick, 2026-12-03): the sun rising over three
+       Nile waves. Redrawn by hand from the Higgsfield concept "A". -->
   <defs>
-    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFE9A8"/>
-      <stop offset="0.55" stop-color="#F2B84B"/>
-      <stop offset="1" stop-color="#D99A2B"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="32" cy="38" r="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0.4" stop-color="#F2B84B" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#F2B84B" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#4FC3B5" stop-opacity="0"/>
-      <stop offset="0.3" stop-color="#4FC3B5"/>
-      <stop offset="0.5" stop-color="#FFE08A"/>
-      <stop offset="0.7" stop-color="#4FC3B5"/>
-      <stop offset="1" stop-color="#4FC3B5" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="sky"><rect width="64" height="38"/></clipPath>
+    <path id="w" d="M11.75 38.3C18 34 26 32.2 33 34.8C39 37.2 46 38.4 52.2 34.25C47.5 39.6 39.5 41.3 32.6 38.9C26 36.6 18 35.4 11.75 38.3Z"/>
+    <mask id="m">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M8 36.3C18 32 26 30.2 33 32.8C39 35.2 46 36.4 56 32V64H8Z" fill="#000"/>
+    </mask>
   </defs>
-  <g clip-path="url(#sky)">
-    <circle cx="32" cy="38" r="28" fill="url(#glow)"/>
-    <circle cx="32" cy="38" r="15" fill="url(#sun)"/>
+  <circle cx="32" cy="32.5" r="15.2" fill="#C68B1E" mask="url(#m)"/>
+  <g fill="#1E7F77">
+    <use href="#w"/>
+    <use href="#w" y="5.4"/>
+    <use href="#w" transform="translate(32 49) scale(.88 1) translate(-32 -38.6)"/>
   </g>
-  <path d="M6 42 Q19 39.5 32 42 T58 42" fill="none" stroke="url(#band)" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M14 48 Q23 46 32 48 T50 48" fill="none" stroke="url(#band)" stroke-width="2.1" stroke-linecap="round" opacity="0.8"/>
-  <path d="M21 54 Q26.5 52.5 32 54 T43 54" fill="none" stroke="url(#band)" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
 </svg>
