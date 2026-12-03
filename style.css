@@ -101,3 +101,5 @@ footer nav a { font-size: 14px; }
 @media (max-width: 520px) { .game { align-items: flex-start; } .game img { width: 72px; height: 72px; border-radius: 17px; } .game .go { display: none; } }
 .games h2 { text-align: center; }
 .game { margin: 0 auto; }
+.hero p.lead { max-width: 40ch; text-wrap: balance; }
+.hero p.lead strong { display: block; color: var(--ink); font-weight: 600; font-size: 24px; margin-bottom: 6px; }
