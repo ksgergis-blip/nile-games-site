@@ -13,7 +13,7 @@ pages the App Store requires: a privacy policy and a support page.
 | `assets/estimation-icon.jpg`, `assets/apple-touch-icon.png` | The Estimation app icon, scaled down from `games/estimation/branding/icon/app-icon-1024.png` in card-games. |
 
 Plain HTML, no build step. Simple and modern on purpose (owner, 2026-12-03):
-a white page with the app icon, the name, the store badges and four short
+a light sand page with the app icon, the name, the store badges and four short
 features. Online private games are marked "Coming soon" until they ship, and
 the store badges say "Coming soon" until launch: swap in Apple's and Google's
 official badges, with links, once the app is live. The header and footer are repeated in each page:

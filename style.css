@@ -5,11 +5,11 @@
 @font-face { font-family: Outfit; src: url(assets/fonts/Outfit-Bold.ttf); font-weight: 700; font-display: swap; }
 
 :root {
-  --bg: #FFFFFF;
+  --bg: #FAF6EF;
   --ink: #10242B;
   --muted: #5B6B70;
-  --line: #E6E9EA;
-  --soft: #F5F6F6;
+  --line: #E9E1D3;
+  --soft: #F1E9DA;
   --brass: #B07A12;
 }
 * { box-sizing: border-box; }
