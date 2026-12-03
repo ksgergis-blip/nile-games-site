@@ -11,6 +11,7 @@ rather than a subdomain per game), holding the pages the app stores require.
 | `estimation/support.html` | Support URL for the stores: `https://nile-games.com/estimation/support.html`. |
 | `estimation/privacy.html` | Privacy Policy URL for the stores: `https://nile-games.com/estimation/privacy.html`. |
 | `support.html`, `privacy.html` | Forward the old addresses to the Estimation pages. |
+| `app-ads.txt` | Tells ad buyers which ad accounts may sell ads in our apps (Google AdMob, publisher `pub-8606065692084437`). Must stay at the site's root; one file covers every game. |
 | `style.css` | All styles. Colours and the Outfit font come from `packages/card_assets`. |
 | `assets/logo-mark.svg` | The studio mark (owner's pick, 2026-12-03): the sun over three Nile waves, redrawn by hand from a Higgsfield concept. Also `favicon.svg`. The app intro still draws the older `SunOnRiver` (`studio_drawn.dart`). |
 | `assets/estimation-icon.jpg`, `assets/apple-touch-icon.png` | The Estimation app icon, scaled down from `games/estimation/branding/icon/app-icon-1024.png` in card-games. |
