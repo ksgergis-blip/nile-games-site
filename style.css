@@ -103,3 +103,12 @@ footer nav a { font-size: 14px; }
 .game { margin: 0 auto; }
 .hero p.lead { max-width: 40ch; text-wrap: balance; }
 .hero p.lead strong { display: block; color: var(--ink); font-weight: 600; font-size: 24px; margin-bottom: 6px; }
+
+/* Phones: the header keeps the logo only, so the links fit on one line. */
+@media (max-width: 560px) {
+  header .wrap { height: 64px; }
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .brand img { width: 34px; height: 34px; }
+  nav { gap: 20px; }
+  nav a { font-size: 15px; }
+}
