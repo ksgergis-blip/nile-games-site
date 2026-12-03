@@ -4,42 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nile Games</title>
-  <meta name="description" content="Nile Games makes Estimation, the classic trick-taking card game, with computer opponents that are genuinely hard to beat.">
-  <meta name="theme-color" content="#071C22">
+  <meta name="description" content="Nile Games makes Estimation, the trick-taking card game played across Egypt, with computer opponents that play fair and play well.">
+  <meta name="theme-color" content="#08222A">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <header class="top">
     <div class="wrap">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Nile Games, home">
         <img src="assets/logo-mark.svg" alt="">
         <span class="wordmark"><b>NILE</b><span>GAMES</span></span>
       </a>
-      <nav><a href="index.html" aria-current="page">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+      <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
     </div>
   </header>
-  <section class="hero">
-    <h1 class="big">NILE</h1>
-    <div class="sub">GAMES</div>
-    <p>Classic card games, made with care.</p>
+  <section class="sunrise">
+    <div>
+      <h1>NILE</h1>
+      <div class="games">GAMES</div>
+      <p>Card games from home, made with care.</p>
+    </div>
   </section>
-  <main class="wrap">
-    <div class="game">
-      <img src="assets/app-icon.png" alt="Estimation app icon">
+
+  <section class="game" aria-labelledby="estimation">
+    <div class="wrap">
+      <img class="icon" src="assets/estimation-icon.jpg" alt="The Estimation app icon: cards and a glass of tea on a brass tray" width="480" height="480">
       <div>
-        <h2>Estimation</h2>
-        <p>The classic trick-taking card game. Bid, call your tricks and play against computer opponents that are genuinely hard to beat, with no unfair bots and no cheating.</p>
-        <span class="badge">Coming soon to the App Store</span>
+        <h2 id="estimation">Estimation</h2>
+        <p class="lede">The trick-taking card game played at home across Egypt, with computer opponents that are a real match.</p>
+        <dl class="facts">
+          <div><dt>Opponents that play fair</dt><dd>Every computer player sees only its own hand, just like you. They win by reading the bids, not by peeking.</dd></div>
+          <div><dt>Six levels to climb</dt><dd>Start at Teta's house and work your way up to Grandmaster. Each level is a stronger table.</dd></div>
+          <div><dt>Plays anywhere</dt><dd>No account and no internet connection needed.</dd></div>
+        </dl>
+        <span class="soon">Coming soon to the App Store</span>
       </div>
     </div>
-  </main>
+  </section>
+
+  <section class="rooms" aria-labelledby="rooms">
+    <div class="wrap rooms-head">
+      <div>
+        <h2 id="rooms">A room for every level</h2>
+        <p>Each level of opponents plays in its own hand-painted room, from your grandmother's table to a terrace on the Nile.</p>
+      </div>
+      <div class="arrows">
+        <button type="button" data-dir="-1" aria-label="Previous rooms">&#8592;</button>
+        <button type="button" data-dir="1" aria-label="Next rooms">&#8594;</button>
+      </div>
+    </div>
+    <div class="strip" tabindex="0" aria-label="The six rooms">
+        <figure><img src="assets/rooms/tetas_house.jpg" alt="Teta's house, painted from above" loading="lazy" width="540" height="968"><figcaption><b>Teta's house</b><span>Beginner</span></figcaption></figure>
+        <figure><img src="assets/rooms/alley_ahwa.jpg" alt="The ahwa, painted from above" loading="lazy" width="540" height="968"><figcaption><b>The ahwa</b><span>Casual</span></figcaption></figure>
+        <figure><img src="assets/rooms/rooftop.jpg" alt="The rooftop at sunset, painted from above" loading="lazy" width="540" height="968"><figcaption><b>The rooftop at sunset</b><span>Skilled</span></figcaption></figure>
+        <figure><img src="assets/rooms/grand_hall.jpg" alt="The grand hall, painted from above" loading="lazy" width="540" height="968"><figcaption><b>The grand hall</b><span>Expert</span></figcaption></figure>
+        <figure><img src="assets/rooms/diwan.jpg" alt="The diwan, painted from above" loading="lazy" width="540" height="968"><figcaption><b>The diwan</b><span>Master</span></figcaption></figure>
+        <figure><img src="assets/rooms/nile_terrace.jpg" alt="The Nile terrace at night, painted from above" loading="lazy" width="540" height="968"><figcaption><b>The Nile terrace at night</b><span>Grandmaster</span></figcaption></figure>
+    </div>
+  </section>
   <footer>
     <div class="wrap">
       <span>&copy; 2026 Nile Games</span>
-      <span><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></span>
+      <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav>
     </div>
   </footer>
+<script>
+{
+  const strip = document.querySelector('.strip');
+  for (const b of document.querySelectorAll('.arrows button')) {
+    b.addEventListener('click', () => {
+      const step = strip.querySelector('figure').offsetWidth + 22;
+      strip.scrollBy({ left: step * Number(b.dataset.dir), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
+}
+</script>
 </body>
 </html>
