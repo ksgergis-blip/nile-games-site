@@ -82,3 +82,4 @@ footer nav a { font-size: 14px; }
 }
 .features h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .features .tag { margin-left: 0; vertical-align: 0; }
+.hero p.free { margin-top: 14px; font-size: 14px; color: var(--muted); }
