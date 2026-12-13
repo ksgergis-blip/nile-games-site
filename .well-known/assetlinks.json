@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nilegames.estimation",
+      "sha256_cert_fingerprints": [
+        "EC:3D:3A:23:26:E8:F7:1D:51:2D:1C:6A:C9:5F:51:D4:F6:B2:90:03:6B:02:8F:74:F5:96:61:0D:C4:6E:B8:E0",
+        "BA:91:15:87:DC:4C:AA:B0:17:03:98:AF:5F:A2:7B:B3:BB:86:C4:75:DD:91:CF:DF:F1:E3:39:FB:D3:05:56:76"
+      ]
+    }
+  }
+]
