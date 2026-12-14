@@ -21,8 +21,7 @@ rather than a subdomain per game), holding the pages the app stores require.
 
 Plain HTML, no build step. Simple and modern on purpose (owner, 2026-12-03):
 a light sand page with the app icon, the name, the store badges and four short
-features. Online private games are marked "Coming soon" until they ship, and
-the store badges say "Coming soon" until launch: swap in Apple's and Google's
+features. The store badges say "Coming soon" until launch: swap in Apple's and Google's
 official badges, with links, once the app is live. The header and footer are repeated in each page:
 change them all when you change one. A new game gets its own folder and a
 card on the studio home. After changing `style.css`, raise the `?v=` number
@@ -32,7 +31,9 @@ Keep `estimation/privacy.html` true to the app. The game is free to play
 with ads (Google AdMob) and an optional Estimation Pro purchase (owner,
 2026-12-03). Solo play collects nothing ourselves; online play with friends
 keeps an online account on the game server (updated 2026-12-13: the
-profile, the games, conduct records, request logs). Anything else the app
+profile, the games, conduct records, request logs), and release builds send
+crash logs and technical diagnostics to Firebase Crashlytics (updated
+2026-12-14). Anything else the app
 starts to collect means updating that page (and the stores' privacy
 answers) before that release, and `estimation/delete-account.html` with
 it.
