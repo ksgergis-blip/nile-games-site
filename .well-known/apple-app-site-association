@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "A4A87PAP9Q.com.nilegames.estimation"
+        ],
+        "components": [
+          {
+            "/": "/t",
+            "comment": "Matches exact /t invite URLs"
+          },
+          {
+            "/": "/t/*",
+            "comment": "Matches /t/?CODE and /t/CODE invite URLs"
+          }
+        ]
+      }
+    ]
+  }
+}
