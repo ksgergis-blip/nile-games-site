@@ -63,8 +63,26 @@
     // referrer ("table=K7P2QX"), which the app reads at its first start.
     (function () {
       // The server's code letters: no 0, O, 1, I or L (lobby.dart, codeLetters).
-      var raw = decodeURIComponent(location.search.slice(1)).toUpperCase().replace(/^CODE=/, '');
-      var code = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/.test(raw) ? raw : null;
+      // Matches invite_link.dart so appended tracking params (?K7P2QX&utm_source=...,
+      // ?code=K7P2QX&fbclid=...) still show the table code and Play install referrer.
+      var pattern = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/;
+      var code = null;
+      var parts = location.search.slice(1).split('&');
+      for (var i = 0; i < parts.length; i++) {
+        if (!parts[i]) continue;
+        var part;
+        try {
+          part = decodeURIComponent(parts[i].replace(/\+/g, ' ')).trim().toUpperCase();
+        } catch (_) {
+          continue;
+        }
+        if (part.indexOf('CODE=') === 0) {
+          var candidate = part.slice(5).trim();
+          if (pattern.test(candidate)) { code = candidate; break; }
+        } else if (part.indexOf('=') === -1 && pattern.test(part)) {
+          code = part; break;
+        }
+      }
       var app = 'com.nilegames.estimation';
       var store = 'https://play.google.com/store/apps/details?id=' + app;
       if (!code) {
